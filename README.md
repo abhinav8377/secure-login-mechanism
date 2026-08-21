@@ -45,9 +45,6 @@ Separation of concerns:
 - **Middleware** — cross-cutting security (rate limit, lockout, sessions, auth guard).
 - **Routes** — declarative endpoint wiring.
 
-> Password hashing/comparison lives entirely in `User.js`, so the old
-> `services/passwordService.js` was removed to avoid duplication.
-
 ---
 
 ## 🛡️ Security Features (with where they live)
