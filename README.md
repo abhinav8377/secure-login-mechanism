@@ -16,7 +16,6 @@ a **React** single-page frontend.
 | Database   | MongoDB (via Mongoose)                              |
 | Sessions   | express-session + connect-mongo (MongoDB)           |
 | Security   | bcryptjs, express-rate-limit, custom account lockout|
-| Tests      | Jest + Supertest + mongodb-memory-server (ESM)      |
 
 ---
 
