@@ -5,9 +5,6 @@ web security practices. It implements **password hashing**, **rate limiting**,
 **account lockout**, and **secure sessions** on top of a clean **MVC** backend and
 a **React** single-page frontend.
 
-The whole codebase uses **ES modules** (`"type": "module"` in both
-`backend/package.json` and `frontend/package.json`).
-
 ---
 
 ## 🧱 Tech Stack
