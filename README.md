@@ -67,9 +67,6 @@ Separation of concerns:
    - Cookies are `httpOnly`, `sameSite: strict`, `secure` in production.
    - Session ID is **regenerated on login** to prevent session-fixation.
 
-> Login responses use a generic `Invalid email or password.` message to avoid
-> revealing whether an email exists.
-
 ---
 
 ## 🚀 Getting Started
@@ -91,8 +88,6 @@ cd backend
 npm install
 npm start          # http://localhost:3001
 ```
-> Tests run as ESM via `node --experimental-vm-modules` with Babel
-> (`babel-jest` + `@babel/preset-env`), configured in `backend/package.json`.
 
 ### 3. Frontend
 ```bash
@@ -113,9 +108,6 @@ cookies with `withCredentials`.
 | POST   | `/api/auth/login`          | ❌   | Authenticate, set secure session         |
 | POST   | `/api/auth/logout`         | ❌   | Destroy session + clear cookie           |
 | GET    | `/api/protected/dashboard` | ✅   | Protected resource; returns logged-in email |
-
-> The `/dashboard` route is guarded by `requireAuth` and is also used by the
-> frontend to verify the session on page load.
 
 ---
 
@@ -162,12 +154,6 @@ and **session-protected routes**.
 5. **Rate limiting** — hammering login triggers `429 Too many requests`.
 6. **Lockout** — 5 wrong passwords lock the account (`423 Locked`) for 15 min.
 7. **Logout** — destroys the server-side session and clears the cookie.
-
-> UI theme: white background with a dark-blue accent. The auth form is rendered
-> wider/larger for readability.
->
-> Tip: use the browser DevTools → Application → Cookies to see the `sid` cookie
-> marked `HttpOnly` and `SameSite=Strict`.
 
 ---
 
