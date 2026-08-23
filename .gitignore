@@ -2,20 +2,11 @@
 node_modules/
 npm-debug.log*
 .env
-.env.local
-.env.production
-*.log
 
 # Build output
 dist/
 build/
-.vercel
 
 # Editor / OS
 .DS_Store
 .vscode/
-.idea/
-
-# Vercel
-.vercel
-
