@@ -32,7 +32,6 @@ backend/
     ├── controllers/          # authController.js (request handling)
     ├── routes/               # authRoutes.js, protectedRoutes.js
     └── middleware/           # rateLimiter, lockout, sessionMiddleware, authMiddleware
-tests/                        # Jest + Supertest API tests (auth.test.js)
 ```
 
 Separation of concerns:
@@ -110,37 +109,6 @@ cookies with `withCredentials`.
 
 ---
 
-## ✅ Test Results
-
-Backend tests use **Jest + Supertest** against an **in-memory MongoDB**
-(`mongodb-memory-server`), so no external database is required to run them.
-
-```bash
-cd backend
-npm test
-```
-
-```
- PASS  tests/auth.test.js
-   √ registers a new user with a hashed password (599 ms)
-   √ rejects duplicate registration (429 ms)
-   √ rejects weak password (< 8 chars) (8 ms)
-   √ logs in with valid credentials and creates a session (897 ms)
-   √ rejects login with wrong password (885 ms)
-   √ locks the account after max failed attempts (2423 ms)
-   √ protected route requires authentication (7 ms)
-   √ protected route works after login (802 ms)
-
- Test Suites: 1 passed, 1 total
- Tests:       8 passed, 8 total
-```
-
-Tests cover: hash verification, duplicate/weak input handling, successful login
-session creation, wrong-password rejection, **account lockout after 5 failures**,
-and **session-protected routes**.
-
----
-
 ## 🎬 Project Demonstration (walkthrough)
 
 1. **Register** at `/register` — creates a user; the DB stores only a bcrypt hash.
@@ -160,8 +128,8 @@ and **session-protected routes**.
 
 ```
 Secure Login System/
-├── backend/      # Express MVC API (ESM) + tests
-├── frontend/     # React SPA (Vite, ESM)
+├── backend/      # Express 
+├── frontend/     # React SPA 
 ├── docker-compose.yml
 └── README.md
 ```
