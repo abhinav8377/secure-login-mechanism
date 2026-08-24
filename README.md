@@ -24,7 +24,7 @@ a **React** single-page frontend.
 ```
 backend/
 ├── server.js                 # Entry point: load env, connect DB, start server
-├── package.json              # "type": "module", jest (ESM) config
+├── package.json              # Backend Configurations
 └── src/
     ├── app.js                # Express app factory (middleware + routes)
     ├── config/               # env.js (settings), db.js (mongoose connect)
